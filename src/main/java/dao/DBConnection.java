@@ -5,10 +5,15 @@ import java.sql.DriverManager;
 
 public class DBConnection {
 
-    private static final String URL =
-        "jdbc:postgresql://localhost:5432/banque_prets";
-    private static final String USER = "postgres";
-    private static final String PASSWORD = "12345";
+    // Parametres lus dans l'environnement : aucun mot de passe dans le code source.
+    private static final String URL = env("DB_URL", "jdbc:postgresql://localhost:5432/banque_prets");
+    private static final String USER = env("DB_USER", "postgres");
+    private static final String PASSWORD = env("DB_PASSWORD", "");
+
+    private static String env(String nom, String defaut) {
+        String valeur = System.getenv(nom);
+        return valeur == null || valeur.isEmpty() ? defaut : valeur;
+    }
 
     static {
         try {
